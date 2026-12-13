@@ -15,7 +15,10 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
+    # The gate counts characters, so guard the exact limit before writing:
+    # one line, no leading/trailing space, at most 160 characters.
+    if not 1 <= len(LINE) <= 160 or LINE != LINE.strip() or "\n" in LINE:
+        raise ValueError(f"line breaks the gate: {len(LINE)} characters")
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
